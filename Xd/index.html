@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Mi Mapa Profesional</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+  }
+
+  #map {
+    height: 100vh;
+    width: 100%;
+  }
+
+  .btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+  }
+
+  .btn:hover {
+    background: #eaeaea;
+  }
+
+  .logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: black;
+    font-weight: bold;
+    font-size: 18px;
+    z-index: 1000;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="logo">MI APP MAP</div>
+<div id="map"></div>
+<button class="btn" onclick="quitarMarcador()">Quitar marcador</button>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+  var map = L.map('map', {
+    zoomControl: false
+  }).setView([19.4326, -99.1332], 14);
+
+  // Mapa claro profesional
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var iconoPersonalizado = L.divIcon({
+    className: "",
+    html: "<div style='width:20px;height:20px;background:#007aff;border-radius:50%;box-shadow:0 0 10px #007aff;'></div>",
+    iconSize: [20, 20]
+  });
+
+  var marcador = L.marker([19.4326, -99.1332], {icon: iconoPersonalizado}).addTo(map);
+
+  function quitarMarcador() {
+    if (marcador) {
+      map.removeLayer(marcador);
+      marcador = null;
+    }
+  }
+
+</script>
+
+</body>
+</html>
+
+
+
